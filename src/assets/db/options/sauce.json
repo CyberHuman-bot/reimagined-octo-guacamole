@@ -28,5 +28,10 @@
     "name": "Tartare",
     "picture": "/assets/images/options/sauce/tartare.webp",
     "price": 15
+  },
+  {
+    "name": "No Sauce",
+    "picture": "/assets/images/options/sauce/no-sauce.webp",
+    "price": 0
   }
 ]

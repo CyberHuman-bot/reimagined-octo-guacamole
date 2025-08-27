@@ -29,5 +29,10 @@
     "name": "Tranche de gruyére",
     "picture": "/assets/images/options/garnish/tranche-de-gruyére.webp",
     "price": 30
+  },
+  {
+    "name": "Nothing",
+    "picture": "/assets/images/options/garnish/nothing.webp",
+    "price": 0
   }
 ]

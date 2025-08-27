@@ -28,25 +28,5 @@
     "name": "Chicken",
     "picture": "/assets/images/categories/chicken.webp",
     "key": "chicken"
-  },
-  {
-    "name": "Placeholder",
-    "picture": "/assets/images/logo/qomander.svg",
-    "key": "Placeholder"
-  },
-  {
-    "name": "Placeholder",
-    "picture": "/assets/images/logo/qomander.svg",
-    "key": "Placeholder"
-  },
-  {
-    "name": "Placeholder",
-    "picture": "/assets/images/logo/qomander.svg",
-    "key": "Placeholder"
-  },
-  {
-    "name": "Placeholder",
-    "picture": "/assets/images/logo/qomander.svg",
-    "key": "Placeholder"
   }
 ]
