@@ -1,30 +1,58 @@
+import { Component, OnInit } from '@angular/core';
 import { MealCategoriesService } from 'src/app/modules/shared/services/meal-categories/meal-categories.service';
-import { MealOptionsService } from './../../../shared/services/meal-options/meal-options.service';
-import { Component } from '@angular/core';
+import { MealOptionsService } from 'src/app/modules/shared/services/meal-options/meal-options.service';
 import { MealListT } from 'src/app/modules/shared/services/meal-list/meal-list.model';
-import { MealListService } from '../../../shared/services/meal-list/meal-list.service';
+import { MealListService } from 'src/app/modules/shared/services/meal-list/meal-list.service';
 
 @Component({
   selector: 'app-meal-list',
   templateUrl: './meal-list.component.html',
   styleUrls: ['./meal-list.component.scss'],
 })
-export class MealListComponent {
+export class MealListComponent implements OnInit {
+  categories = [
+    { name: 'Tacos', key: 'tacos' },
+    { name: 'Crepes', key: 'Crepes' },
+    { name: 'Burgers', key: 'Burgers' },
+    { name: 'Drinks', key: 'drinks' },
+    { name: 'Dessert', key: 'Dessert' },
+    { name: 'Chicken', key: 'Chicken' },
+  ];
+
+  // strongly type groupedMeals
+  groupedMeals: { [key: string]: MealListT[] } = {};
+
   constructor(
-    private MealListService: MealListService,
-    private MealOptionsService: MealOptionsService,
-    private MealCategoriesService: MealCategoriesService
+    private mealListService: MealListService,
+    private mealOptionsService: MealOptionsService,
+    private mealCategoriesService: MealCategoriesService
   ) {}
 
-  mealList: MealListT[] = this.MealListService.mealList;
+  ngOnInit(): void {
+    this.updateLists();
 
-  selectMeal(meal: MealListT) {
-    this.MealOptionsService.setSelectedMeal(meal);
+    this.mealCategoriesService.selectedMealCategory.subscribe(() => {
+      this.updateLists();
+    });
   }
 
-  ngOnInit() {
-    this.MealCategoriesService.selectedMealCategory.subscribe(
-      () => (this.mealList = this.MealListService.mealList)
+  selectMeal(meal: MealListT): void {
+    this.mealOptionsService.setSelectedMeal(meal);
+  }
+
+  private updateLists(): void {
+    const allItems = this.mealListService.mealList;
+
+    this.groupedMeals = allItems.reduce<{ [key: string]: MealListT[] }>(
+      (groups, item) => {
+        const key = item.categoryKey.toLowerCase();
+        if (!groups[key]) {
+          groups[key] = [];
+        }
+        groups[key].push(item);
+        return groups;
+      },
+      {}
     );
   }
 }

@@ -1,9 +1,20 @@
 import { NotoficationService } from './../../shared/services/notification/notofication.service';
 import { Router } from '@angular/router';
-import { Component, ViewChild, ElementRef } from '@angular/core';
+import { Component, ViewChild, ElementRef, NgModule } from '@angular/core';
 import { MealListT } from '../../shared/services/meal-list/meal-list.model';
 import { MealOptionsT } from '../../shared/services/meal-options/meal-options.model';
 import { MealOptionsService } from '../../shared/services/meal-options/meal-options.service';
+import { HttpClientModule } from '@angular/common/http';
+
+
+@NgModule({
+  imports: [
+    // other imports...
+    HttpClientModule,
+  ],
+})
+export class AppModule {}
+
 @Component({
   selector: 'app-final',
   templateUrl: './final.component.html',

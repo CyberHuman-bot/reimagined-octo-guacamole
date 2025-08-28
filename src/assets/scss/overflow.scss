@@ -1,7 +1,8 @@
 /* ===== Scrollbar CSS ===== */
 /* Firefox */
 * {
-  scrollbar-width: auto;
+  scrollbar-width: 15px;
+  animation: both;
   scrollbar-color: #d65745 #404040;
 }
 

@@ -13,13 +13,12 @@ export class NotoficationService {
     },
   });
   trigger(console?: boolean) {
-    let message = 'This is just a demo, this feature is not implemented';
-    if (console) message = 'check the console';
+    let message = 'Were still working on this feature.';
+    if (console) message = 'Thank you for your order!';
     this.notyf.success({
       message: message,
       dismissible: true,
-      duration: 3000,
-      icon: false,
+      duration: 3500,
     });
   }
 }

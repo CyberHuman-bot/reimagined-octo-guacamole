@@ -1,10 +1,10 @@
 export enum CategoriesE {
   tacos = 'Tacos',
-  crepes = 'crepes',
-  burgers = 'burgers',
-  drinks = 'drinks',
-  dessert = 'dessert',
-  chicken = 'chicken',
+  crepes = 'Crepes',
+  burgers = 'Burgers',
+  drinks = 'Drinks',
+  dessert = 'Dessert',
+  chicken = 'Chicken',
 }
 
 export type MealCategoriesT = {
